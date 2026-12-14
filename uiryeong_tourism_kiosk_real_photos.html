@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>의령군 스마트 관광 안내 키오스크</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box} :root{--green:#174b38;--gold:#d7b66d;--ink:#26352d;--muted:#68766e;--paper:#f4f6f3}
+body{font-family:"Malgun Gothic",Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--green);color:#fff;padding:22px 6%;display:flex;justify-content:space-between;align-items:center}header h1{font-size:27px}header span{font-size:14px;letter-spacing:1px;opacity:.9}
+.hero{min-height:500px;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.4)),url("https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/176291105291273.jpg") center 45%/cover;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px}
+.hero h2{font-size:46px;margin-bottom:20px}.hero p{font-size:21px;line-height:1.8}.hero-buttons{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+button{cursor:pointer;border:0;border-radius:12px;padding:17px 27px;font-size:18px;font-weight:bold;transition:.2s}button:hover{transform:translateY(-3px);filter:brightness(.96)}.main-btn{background:var(--gold);color:#26382c}.map-btn{background:#fff;color:var(--green)}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:22px;background:#fff}nav button{background:#edf2ee;color:var(--green)}nav button.active,nav button:hover{background:var(--green);color:white}
+.container{max-width:1200px;margin:auto;padding:45px 25px}.section-title{font-size:31px;color:var(--green);margin-bottom:12px}.section-desc{font-size:17px;color:var(--muted);margin-bottom:30px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}.card{background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.08);transition:.2s}.card:hover{transform:translateY(-5px)}.card img{width:100%;height:205px;object-fit:cover;background:#e6ebe7}.card-content{padding:22px}.card h3{font-size:23px;color:var(--green);margin-bottom:12px}.card p{color:var(--muted);line-height:1.6;min-height:52px}.card button{margin-top:18px;width:100%;background:var(--green);color:white}
+.detail{display:none;background:white;padding:30px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,.08)}.detail img{width:100%;max-height:430px;object-fit:contain;background:#eef1ed;border-radius:12px;margin:22px 0}.detail h2{font-size:34px;color:var(--green)}.detail h3{font-size:23px;margin-top:15px}.detail p{font-size:18px;line-height:1.9;margin:18px 0}
+.action-btn{background:var(--green);color:white;margin:8px 5px 0 0}.back-btn{background:#e9eee9;color:var(--green)}.route-box,.map-panel{background:#eaf0e9;padding:30px;border-radius:18px;line-height:2.1;font-size:19px}.route-box h3,.map-panel h3{color:var(--green);margin-bottom:12px}.map-panel{background:white;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,.08)}.map-panel p{color:var(--muted);line-height:1.8;margin-bottom:20px}.map-panel button{background:var(--green);color:white}
+.route-grid,.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:24px}.route-card,.story-card{background:#fff;border:1px solid #e1e9e2;border-radius:16px;padding:25px;box-shadow:0 5px 18px rgba(0,0,0,.06)}.route-card h3,.story-card h3{color:var(--green);font-size:22px;margin-bottom:12px}.route-card p,.story-card p{color:var(--muted);line-height:1.8;margin:10px 0}.route-card ol{padding-left:22px;line-height:2;margin:15px 0}.route-card button,.story-card button{background:var(--green);color:white;margin:5px 5px 0 0;padding:12px 16px;font-size:15px}.place-link-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.place-link-list button{font-size:14px;padding:10px 13px}.story-highlight{background:#eaf0e9;border-left:5px solid var(--green);padding:20px 24px;border-radius:10px;margin:18px 0;line-height:1.9}.section-desc{max-width:850px}.photo-credit{font-size:12px;color:#7b877f;line-height:1.7;margin-top:22px}footer{background:var(--green);color:white;text-align:center;padding:30px;margin-top:50px;line-height:1.8}
+@media(max-width:600px){.route-card,.story-card{padding:20px}.hero h2{font-size:32px}.hero p{font-size:17px}header h1{font-size:20px}.container{padding:30px 15px}}
+</style></head><body>
+<header><h1>의령군 관광 안내</h1><span>UIRYEONG SMART TOURISM</span></header>
+<section class="hero" id="home"><h2>자연과 역사가 살아 숨 쉬는 의령</h2><p>아름다운 자연과 특별한 이야기가 있는 곳<br>경상남도 의령군에 오신 것을 환영합니다.</p><div class="hero-buttons"><button class="main-btn" onclick="showSection('places')">관광 안내 시작하기 →</button><button class="map-btn" onclick="open3DTour()">의령 3D 지도 보기</button></div></section>
+<nav><button class="active" onclick="showSection('places',this)">관광명소</button><button onclick="showSection('route',this)">추천 관광 코스</button><button onclick="showSection('map',this)">3D 지도 안내</button><button onclick="showSection('info',this)">의령 이야기</button><button onclick="goHome()">처음으로</button></nav>
+<main class="container">
+<section id="places" style="display:none"><h2 class="section-title">의령의 대표 관광명소</h2><p class="section-desc">의령에서 꼭 방문해야 할 대표 명소 5곳을 소개합니다. 관광지를 선택하면 자세한 정보를 확인할 수 있습니다.</p><div class="cards" id="cards"></div><p class="photo-credit">사진 출처: 의령군청 문화관광 홈페이지. 사진은 각 관광지의 실제 현장 사진입니다. 전시·배포 전에는 각 사진의 이용 조건과 출처 표기를 확인해 주세요.</p></section>
+<section id="detail" class="detail"><button class="back-btn" onclick="showSection('places')">← 관광명소 목록으로</button><div id="detailContent"></div></section>
+<section id="route" style="display:none">
+<h2 class="section-title">추천 관광 코스</h2>
+<p class="section-desc">여행 목적과 관심사에 따라 의령의 대표 명소를 둘러볼 수 있도록 구성한 추천 코스입니다. 실제 이동 시간과 운영 여부는 방문 전에 확인해 주세요.</p>
+<div class="route-grid">
+ <article class="route-card"><h3>의령 대표 명소 코스</h3><p>의령을 처음 방문하는 여행자를 위한 대표 관광 코스입니다.</p><ol><li>솥바위와 정암루 일대</li><li>충익사</li><li>의령 구름다리</li></ol><div class="place-link-list"><button onclick="open3DTour('솥바위')">솥바위 3D 투어</button><button onclick="open3DTour('충익사')">충익사 3D 투어</button><button onclick="open3DTour('의령 구름다리')">구름다리 3D 투어</button></div></article>
+ <article class="route-card"><h3>자연 힐링 코스</h3><p>산과 사찰의 풍경을 감상하며 자연 속에서 여유를 즐기는 코스입니다.</p><ol><li>한우산</li><li>일붕사</li></ol><div class="place-link-list"><button onclick="open3DTour('한우산')">한우산 3D 투어</button><button onclick="open3DTour('일붕사')">일붕사 3D 투어</button></div></article>
+ <article class="route-card"><h3>역사와 문화 코스</h3><p>의령의 의병 역사와 지역의 상징적인 장소를 살펴보는 코스입니다.</p><ol><li>충익사</li><li>솥바위와 정암루</li><li>의령 구름다리</li></ol><div class="place-link-list"><button onclick="open3DTour('충익사')">충익사 3D 투어</button><button onclick="open3DTour('솥바위')">솥바위 3D 투어</button><button onclick="open3DTour('의령 구름다리')">구름다리 3D 투어</button></div></article>
+</div>
+<div class="story-highlight"><strong>여행 안내</strong><br>각 관광지의 3D 투어 버튼을 누르면 의령 3D 투어 사이트가 새 창으로 열리고, 선택한 장소명이 복사됩니다. 사이트의 검색 기능에 장소명을 붙여넣어 찾아보세요.</div>
+</section>
+<section id="map" style="display:none"><h2 class="section-title">의령 3D 관광 지도</h2><p class="section-desc">관광명소를 선택하면 의령 3D 투어 사이트가 열립니다. 선택한 장소명은 검색할 수 있도록 자동으로 복사됩니다.</p><div class="map-panel"><h3>의령군 3D 투어</h3><p>아래 관광명소를 선택하거나 전체 3D 투어를 열어 의령의 관광지를 살펴보세요.</p><div class="place-link-list" style="justify-content:center"><button onclick="open3DTour('솥바위')">솥바위</button><button onclick="open3DTour('충익사')">충익사</button><button onclick="open3DTour('의령 구름다리')">의령 구름다리</button><button onclick="open3DTour('한우산')">한우산</button><button onclick="open3DTour('일붕사')">일붕사</button></div><br><button onclick="open3DTour()">의령 3D 투어 전체 보기</button></div></section>
+<section id="info" style="display:none"><h2 class="section-title">의령 이야기</h2><p class="section-desc">역사와 전통, 자연과 먹거리가 어우러진 경상남도 의령군의 이야기를 소개합니다.</p>
+<div class="story-grid">
+ <article class="story-card"><h3>의병의 고장, 의령</h3><p>의령은 임진왜란 당시 망우당 곽재우 장군을 비롯한 의병들의 활동으로 잘 알려진 고장입니다. 충익사에서 의병의 역사와 나라를 지키려 했던 정신을 되새길 수 있습니다.</p><button onclick="open3DTour('충익사')">충익사 3D 투어</button></article>
+ <article class="story-card"><h3>남강과 솥바위 이야기</h3><p>남강에 자리한 솥 모양의 바위인 솥바위는 의령을 상징하는 명소입니다. 인근 정암루와 정암철교 일대의 풍경도 함께 둘러볼 수 있습니다.</p><button onclick="open3DTour('솥바위')">솥바위 3D 투어</button></article>
+ <article class="story-card"><h3>산과 자연이 빚은 풍경</h3><p>한우산은 계절에 따라 달라지는 산의 풍경과 탁 트인 전망을 감상할 수 있는 곳입니다. 의령의 자연을 가까이에서 느끼고 싶은 여행자에게 어울립니다.</p><button onclick="open3DTour('한우산')">한우산 3D 투어</button></article>
+ <article class="story-card"><h3>의령의 사찰과 문화</h3><p>봉황산 자락의 일붕사는 거대한 암벽과 동굴 법당으로 알려져 있습니다. 자연 지형과 사찰 공간이 어우러진 독특한 모습을 만날 수 있습니다.</p><button onclick="open3DTour('일붕사')">일붕사 3D 투어</button></article>
+ <article class="story-card"><h3>의령의 먹거리</h3><p>의령을 대표하는 향토 먹거리로 망개떡과 의령 소바가 있습니다. 지역의 식문화와 함께 의령 여행의 즐거움을 더해보세요.</p></article>
+ <article class="story-card"><h3>의령의 산책 명소</h3><p>의령 구름다리에서는 의령천과 주변 수변 경관을 감상할 수 있습니다. 주변 산책 공간과 함께 여유로운 시간을 보내기 좋습니다.</p><button onclick="open3DTour('의령 구름다리')">구름다리 3D 투어</button></article>
+</div>
+<div class="story-highlight"><strong>의령 여행 안내</strong><br>관광지별 상세정보와 3D 투어를 함께 이용해 의령의 명소를 더 자세히 살펴보세요.</div>
+</section>
+</main><footer><p>의령군 스마트 관광 안내 키오스크</p><p>방문해 주셔서 감사합니다.</p><p class="photo-credit" style="color:#dce7df">관광지 사진 출처: 의령군청 문화관광 홈페이지</p></footer>
+<script>
+const TOUR_URL="https://uiryeong-tour.vercel.app/";
+const places=[
+{name:"솥바위",subtitle:"의령을 대표하는 상징적인 명소",image:"https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/176290910360832.jpg",description:"남강 물 위에 솥을 닮은 바위가 자리한 곳입니다. 의령의 대표적인 명소로 알려져 있으며, 주변의 정암루와 정암철교를 함께 둘러볼 수 있습니다.",source:"의령군청 문화관광 – 정암루(솥바위)"},
+{name:"충익사",subtitle:"의병의 정신을 기리는 역사 공간",image:"https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/146830231272735.jpg",description:"임진왜란 때 의병을 일으킨 곽재우 장군과 17장령의 위패를 모신 사당입니다. 의병의 역사와 호국 정신을 되새길 수 있습니다.",source:"의령군청 문화관광 – 충익사"},
+{name:"의령 구름다리",subtitle:"의령천과 수변공원의 풍경을 감상하는 다리",image:"https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/145380226124837.jpg",description:"의령천 수변공원 위로 놓인 의령의 대표적인 보행교입니다. 다리 위에서 주변 자연경관과 의령천의 풍경을 감상할 수 있습니다.",source:"의령군청 문화관광 – 의령 구름다리"},
+{name:"한우산",subtitle:"철쭉과 탁 트인 전망이 아름다운 산",image:"https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/176291105291273.jpg",description:"해발 836m의 한우산은 계절마다 아름다운 자연 풍경을 보여주는 의령의 대표 산악 관광지입니다. 정상 부근 전망과 봄철 철쭉으로 잘 알려져 있습니다.",source:"의령군청 문화관광 – 한우산"},
+{name:"일붕사",subtitle:"거대한 바위 절벽과 동굴 법당으로 유명한 사찰",image:"https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/145380257642264.jpg",description:"봉황산 자락에 자리한 사찰로, 거대한 암벽과 동굴 법당이 특징입니다. 자연 암벽과 전통 사찰 건축이 어우러진 독특한 풍경을 볼 수 있습니다.",source:"의령군청 문화관광 – 일붕사"}
+];
+const cards=document.getElementById("cards");places.forEach((place,index)=>{cards.insertAdjacentHTML("beforeend",`<article class="card"><img src="${place.image}" alt="${place.name}" loading="lazy" onerror="this.alt='사진을 불러오지 못했습니다';this.style.objectFit='contain'"><div class="card-content"><h3>${place.name}</h3><p>${place.subtitle}</p><button onclick="showDetail(${index})">자세히 보기 →</button></div></article>`)});
+function hideAllSections(){document.querySelectorAll("main section").forEach(section=>section.style.display="none")}
+function activateMenu(button){document.querySelectorAll("nav button").forEach(btn=>btn.classList.remove("active"));if(button)button.classList.add("active")}
+function showSection(id,button){document.getElementById("home").style.display="none";hideAllSections();const target=document.getElementById(id);if(target)target.style.display="block";if(button)activateMenu(button);else{const indexes={places:0,route:1,map:2,info:3};const buttons=document.querySelectorAll("nav button");activateMenu(indexes[id]!==undefined?buttons[indexes[id]]:null)}window.scrollTo({top:0,behavior:"smooth"})}
+function showDetail(index){const place=places[index];document.getElementById("home").style.display="none";hideAllSections();document.getElementById("detail").style.display="block";activateMenu(null);document.getElementById("detailContent").innerHTML=`<h2>${place.name}</h2><img src="${place.image}" alt="${place.name}"><h3>${place.subtitle}</h3><p>${place.description}</p><p class="photo-credit">사진 출처: ${place.source} (의령군청)</p><button class="action-btn" onclick="open3DTour(${JSON.stringify("PLACE_NAME")})">의령 3D 투어에서 ${place.name} 찾기</button>`;document.getElementById("detailContent").querySelector("button").setAttribute("onclick", `open3DTour(${JSON.stringify(place.name)})`);window.scrollTo({top:0,behavior:"smooth"})}
+function open3DTour(placeName=""){
+ const tourWindow=window.open(TOUR_URL,"_blank");
+ if(!tourWindow){alert("팝업이 차단되었습니다. 브라우저에서 팝업을 허용해 주세요.");return;}
+ if(!placeName){return;}
+ const copyText=()=>{
+  if(navigator.clipboard && window.isSecureContext){
+   navigator.clipboard.writeText(placeName).then(()=>alert("의령 3D 투어가 열렸습니다. 검색창에 복사된 장소명 '"+placeName+"'을 붙여넣어 주세요.")).catch(()=>alert("의령 3D 투어가 열렸습니다. 검색창에서 '"+placeName+"'을 직접 입력해 주세요."));
+  }else{
+   const temp=document.createElement("textarea");temp.value=placeName;temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();
+   try{document.execCommand("copy");alert("의령 3D 투어가 열렸습니다. 검색창에 복사된 장소명 '"+placeName+"'을 붙여넣어 주세요.");}
+   catch(e){alert("의령 3D 투어가 열렸습니다. 검색창에서 '"+placeName+"'을 직접 입력해 주세요.");}
+   temp.remove();
+  }
+ };
+ copyText();
+}
+function goHome(){document.getElementById("home").style.display="flex";hideAllSections();activateMenu(null);window.scrollTo({top:0,behavior:"smooth"})}
+</script></body></html>
